@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Quản lý phòng – KTX Manager</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+<link href="../css/style.css" rel="stylesheet"/>
+</head>
+<body>
+<div id="main"><div id="content">
+  <div class="sc">
+    <div class="sc-head">
+      <h4><span class="sc-icon blue"><i class="bi bi-door-open"></i></span>Danh sách phòng</h4>
+      <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
+        <div class="s-box" style="min-width:190px"><i class="bi bi-search"></i><input type="text" id="r-q" placeholder="Tìm số phòng, loại..."/></div>
+        <select class="fc" id="r-st" style="width:138px;padding:7px 27px 7px 9px;font-size:.79rem">
+          <option value="">Tất cả trạng thái</option>
+          <option value="available">Còn trống</option>
+          <option value="full">Đầy</option>
+          <option value="maintenance">Bảo trì</option>
+        </select>
+        <select class="fc" id="r-fl" style="width:105px;padding:7px 27px 7px 9px;font-size:.79rem"><option value="">Tất cả tầng</option></select>
+        <button class="btn-a" id="btn-add-room"><i class="bi bi-plus-lg"></i>Thêm phòng</button>
+      </div>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr>
+          <th><i class="bi bi-hash"></i>Số phòng</th>
+          <th><i class="bi bi-layers"></i>Tầng</th>
+          <th><i class="bi bi-grid-1x2"></i>Loại phòng</th>
+          <th><i class="bi bi-people"></i>Sức chứa</th>
+          <th><i class="bi bi-person-fill"></i>Đang ở</th>
+          <th><i class="bi bi-circle-half"></i>Trạng thái</th>
+          <th><i class="bi bi-cash-coin"></i>Giá/tháng</th>
+          <th><i class="bi bi-sliders"></i>Thao tác</th>
+        </tr></thead>
+        <tbody id="r-tbody"></tbody>
+      </table>
+    </div>
+    <div id="r-empty" class="empty" style="display:none"><i class="bi bi-inbox"></i><p>Không tìm thấy phòng nào</p></div>
+    <div class="pg-bar" id="r-pgbar" style="display:none">
+      <span class="pg-info" id="r-pginfo"></span>
+      <div class="pg-btns" id="r-pgbtns"></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- Modal: Thêm/Sửa phòng -->
+<div class="m-ov" id="m-room">
+  <div class="m-box">
+    <div class="m-hd">
+      <div class="m-hd-l"><span class="m-ico blue"><i class="bi bi-door-open"></i></span><h5 id="room-modal-title">Thêm phòng mới</h5></div>
+      <button class="bi-sm" onclick="closeModal('m-room')"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <form id="form-room" novalidate>
+      <div class="m-bd">
+        <div class="f2">
+          <div class="fg"><label><i class="bi bi-hash"></i>Số phòng<span class="req">*</span></label><input type="text" class="fc" id="r-num" placeholder="VD: 101"/><div class="err-msg">Nhập số phòng</div></div>
+          <div class="fg"><label><i class="bi bi-layers"></i>Tầng<span class="req">*</span></label><input type="number" class="fc" id="r-floor" placeholder="1–20" min="1" max="20"/><div class="err-msg">Tầng từ 1–20</div></div>
+        </div>
+        <div class="f2">
+          <div class="fg"><label><i class="bi bi-grid-1x2"></i>Loại phòng<span class="req">*</span></label>
+            <select class="fc" id="r-type"><option value="">-- Chọn --</option><option>Phòng đơn</option><option>Phòng đôi</option><option>Phòng 4 người</option><option>Phòng 6 người</option></select>
+            <div class="err-msg">Chọn loại phòng</div></div>
+          <div class="fg"><label><i class="bi bi-people"></i>Sức chứa<span class="req">*</span></label><input type="number" class="fc" id="r-cap" placeholder="1–10" min="1" max="10"/><div class="err-msg">Sức chứa 1–10</div></div>
+        </div>
+        <div class="f2">
+          <div class="fg"><label><i class="bi bi-cash-coin"></i>Giá/tháng (VNĐ)<span class="req">*</span></label><input type="number" class="fc" id="r-price" placeholder="800000" min="0"/><div class="err-msg">Giá ≥ 0</div></div>
+          <div class="fg"><label><i class="bi bi-toggle-on"></i>Trạng thái</label>
+            <select class="fc" id="r-status"><option value="available">Còn trống</option><option value="full">Đầy</option><option value="maintenance">Bảo trì</option></select></div>
+        </div>
+        <div class="fg"><label><i class="bi bi-card-text"></i>Mô tả / Tiện nghi</label><input type="text" class="fc" id="r-desc" placeholder="Điều hòa, wifi..."/></div>
+      </div>
+      <div class="m-ft">
+        <button type="button" class="btn-g" id="room-cancel"><i class="bi bi-x-circle"></i>Huỷ</button>
+        <button type="submit" class="btn-p"><i class="bi bi-save"></i>Lưu phòng</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/utils.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/rooms.js"></script>
+</body></html>
